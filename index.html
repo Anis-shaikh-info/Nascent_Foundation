@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Nascent Foundation | Girls Inter College Project</title>
+    <!-- Google Fonts + Font Awesome (CDN) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #fefaf5;
+            color: #1e2f2c;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* navbar */
+        .navbar {
+            background: white;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.03);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .nav-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            flex-wrap: wrap;
+        }
+        .logo h1 {
+            font-size: 1.7rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #0f3b3f, #e67e22);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .logo span {
+            font-size: 0.8rem;
+            color: #5a6e6a;
+            display: block;
+        }
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 600;
+            color: #2c4a46;
+            transition: 0.2s;
+        }
+        .nav-links a:hover {
+            color: #e67e22;
+        }
+        .donate-btn-nav {
+            background: #e67e22;
+            color: white !important;
+            padding: 0.5rem 1.3rem;
+            border-radius: 40px;
+        }
+        .donate-btn-nav:hover {
+            background: #c0392b;
+        }
+
+        /* hero */
+        .hero {
+            background: linear-gradient(105deg, #f6f2ea 0%, #ffffff 100%);
+            padding: 3rem 0 4rem;
+            border-bottom: 1px solid #ede3d5;
+        }
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            align-items: center;
+        }
+        .hero-text h2 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: #0f3b3f;
+            line-height: 1.2;
+        }
+        .hero-text p {
+            margin: 1.2rem 0;
+            font-size: 1.05rem;
+            color: #2c5a54;
+        }
+        .btn-primary {
+            background: #e67e22;
+            border: none;
+            color: white;
+            padding: 0.8rem 2rem;
+            font-weight: 700;
+            border-radius: 60px;
+            display: inline-block;
+            text-decoration: none;
+            margin-top: 0.5rem;
+            transition: 0.2s;
+            box-shadow: 0 6px 14px rgba(230,126,34,0.25);
+        }
+        .btn-primary:hover {
+            background: #d35400;
+            transform: translateY(-2px);
+        }
+        .hero-stats {
+            display: flex;
+            gap: 2rem;
+            margin: 1.5rem 0 1rem;
+        }
+        .stat-item h3 {
+            font-size: 1.8rem;
+            color: #0f3b3f;
+        }
+        .hero-img {
+            background: #d9dfd4;
+            border-radius: 2rem;
+            height: 280px;
+            background-image: url('https://images.unsplash.com/photo-1577896851231-70ef18881754?w=600&auto=format');
+            background-size: cover;
+            background-position: center;
+            box-shadow: 0 20px 30px -10px rgba(0,0,0,0.1);
+        }
+        .badge-80g {
+            background: #e9f0e6;
+            display: inline-block;
+            padding: 0.25rem 1rem;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        section {
+            padding: 4rem 0;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 2rem;
+            color: #0f3b3f;
+        }
+        .section-title:after {
+            content: "";
+            display: block;
+            width: 70px;
+            height: 3px;
+            background: #e67e22;
+            margin: 0.7rem auto 0;
+            border-radius: 4px;
+        }
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+        .card {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 1.8rem;
+            box-shadow: 0 8px 22px rgba(0,0,0,0.04);
+            border: 1px solid #f0e4d8;
+            transition: 0.2s;
+        }
+        .card i {
+            font-size: 2.3rem;
+            color: #e67e22;
+            margin-bottom: 1rem;
+        }
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.8rem;
+            font-weight: 700;
+        }
+        .infra-table {
+            background: white;
+            border-radius: 1.5rem;
+            overflow-x: auto;
+            margin: 2rem 0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #ede0d2;
+        }
+        th {
+            background: #f6efe8;
+            font-weight: 700;
+        }
+        .budget-highlight {
+            background: linear-gradient(115deg, #f7f3ec, #fffbf5);
+            border-radius: 1.5rem;
+            padding: 1.8rem;
+            margin: 2rem 0;
+        }
+        .team-flex {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        .team-card {
+            background: white;
+            border-radius: 1.5rem;
+            text-align: center;
+            padding: 1.5rem;
+            width: 210px;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.05);
+        }
+        .team-card i {
+            font-size: 2rem;
+            color: #e67e22;
+            margin-bottom: 0.8rem;
+        }
+        .donation-section {
+            background: #eef3ef;
+            border-radius: 2rem;
+            padding: 2rem;
+        }
+        .upi-donate-box {
+            background: white;
+            border-radius: 1.2rem;
+            padding: 1.5rem;
+            margin-top: 1rem;
+        }
+        .amount-input {
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+            margin: 1rem 0;
+        }
+        .amt-preset {
+            background: #f3ede7;
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+        .amt-preset.active, .amt-preset:hover {
+            background: #e67e22;
+            color: white;
+        }
+        input, select {
+            border: 1px solid #ddd0c2;
+            border-radius: 60px;
+            padding: 0.7rem 1.2rem;
+            width: 100%;
+            font-family: inherit;
+            margin-bottom: 0.8rem;
+        }
+        .btn-donate {
+            background: #0f3b3f;
+            color: white;
+            border: none;
+            padding: 0.8rem;
+            width: 100%;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn-donate:hover {
+            background: #1a5a55;
+        }
+        .bank-details {
+            background: #fef6ed;
+            padding: 1.2rem;
+            border-radius: 1rem;
+            margin: 1rem 0;
+        }
+        footer {
+            background: #112e2b;
+            color: #cfdfda;
+            text-align: center;
+            padding: 2rem 0;
+        }
+        @media (max-width: 780px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+            }
+            .nav-flex {
+                flex-direction: column;
+                gap: 0.8rem;
+            }
+        }
+        .floating-donate {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: #e67e22;
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: white;
+            cursor: pointer;
+            box-shadow: 0 5px 14px rgba(0,0,0,0.2);
+            z-index: 99;
+        }
+        .floating-donate:hover {
+            background: #c0392b;
+            transform: scale(1.03);
+        }
+        .text-muted {
+            color: #3c655f;
+        }
+    </style>
+</head>
+<body>
+
+<div class="navbar">
+    <div class="container nav-flex">
+        <div class="logo">
+            <h1>NASCENT FOUNDATION</h1>
+            <span>Empower. Educate. Elevate.</span>
+        </div>
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#project">Girls College</a>
+            <a href="#infra">Infra & Cost</a>
+            <a href="#team">Trustees</a>
+            <a href="#donate" class="donate-btn-nav">Donate</a>
+        </div>
+    </div>
+</div>
+
+<div class="floating-donate" onclick="document.getElementById('donate').scrollIntoView({behavior:'smooth'});">
+    <i class="fas fa-hand-holding-heart"></i>
+</div>
+
+<!-- Hero Section -->
+<section id="home" class="hero">
+    <div class="container hero-grid">
+        <div class="hero-text">
+            <h2>India's Largest Girls Inter College Project</h2>
+            <p>Quality education from Class 6 to 12 for 600+ girls annually. A ₹50 Crore initiative to break barriers, end early marriage, and create future leaders.</p>
+            <a href="#donate" class="btn-primary"><i class="fas fa-graduation-cap"></i> Donate for a Girl's Future</a>
+            <div class="hero-stats">
+                <div class="stat-item"><h3>600+</h3><p>Students / Year</p></div>
+                <div class="stat-item"><h3>24</h3><p>Smart Classes</p></div>
+                <div class="stat-item"><h3>100</h3><p>Hostel Beds</p></div>
+            </div>
+            <div class="badge-80g" style="margin-top: 0.8rem;"><i class="fas fa-check-circle"></i> 80G Tax Exemption | CSR Eligible | FCRA Registered</div>
+        </div>
+        <div class="hero-img"></div>
+    </div>
+</section>
+
+<!-- ABOUT SECTION (Fully visible, not blank) -->
+<section id="about">
+    <div class="container">
+        <div class="section-title">About Nascent Foundation</div>
+        <div class="card-grid">
+            <div class="card">
+                <i class="fas fa-building"></i>
+                <h3>Registered Trust</h3>
+                <p>Registration No. 1087/21 Delhi | CSR & 80G approved under IT Act. PAN: AACTN5650M. Working since 2016 for marginalized communities, especially girls.</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-chalkboard-user"></i>
+                <h3>Our Mission</h3>
+                <p>Provide quality education at minimal/no cost, free medicines, skill development & holistic support to underprivileged girls in rural & semi-urban areas.</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-hand-holding-usd"></i>
+                <h3>CSR & Partnerships</h3>
+                <p>Collaboration with Government, Corporate CSR (Companies Act 2013), donor agencies, and international foundations to build sustainable infrastructure.</p>
+            </div>
+        </div>
+        <div class="budget-highlight">
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem;">
+                <div><i class="fas fa-file-alt"></i> <strong>12A & 80G</strong> (Valid till AY 2026-27)</div>
+                <div><i class="fas fa-university"></i> <strong>Yes Bank Ltd.</strong> Dasna Branch</div>
+                <div><i class="fas fa-globe"></i> <strong>Ministry of Home Affairs</strong> – FCRA registered</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Girls Inter College Project (Need & Objectives) -->
+<section id="project" style="background: #fefaf5;">
+    <div class="container">
+        <div class="section-title">Girls Inter College – Flagship Project</div>
+        <div class="card-grid">
+            <div class="card">
+                <i class="fas fa-exclamation-triangle"></i>
+                <h3>Need & Justification</h3>
+                <p>Low female literacy (rural belt), high dropout after primary, early marriage due to lack of nearby secondary schools. This project provides safe, affordable, quality higher education for girls.</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-bullseye"></i>
+                <h3>Core Objectives</h3>
+                <p>✔ Classes 6-12 education ✔ Boost literacy & reduce dropout ✔ STEM labs, sports, skill development ✔ Career guidance & higher education pathways.</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-users"></i>
+                <h3>Target Beneficiaries</h3>
+                <p>600 girls annually from economically weaker sections, rural & semi-urban areas. Streams: Science, Arts, Commerce. Residential hostel for 100 girls.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Infrastructure + Academic + Cost Table -->
+<section id="infra">
+    <div class="container">
+        <div class="section-title">World-Class Infrastructure</div>
+        <div class="infra-table">
+            <table>
+                <thead><tr><th>Facility</th><th>Specification / Capacity</th></tr></thead>
+                <tbody>
+                    <tr><td>Smart Classrooms</td><td>24 fully digital smart classrooms with interactive boards</td></tr>
+                    <tr><td>Laboratories</td><td>Physics, Chemistry, Biology, Computer Science labs</td></tr>
+                    <tr><td>Library</td><td>10,000+ books + digital access with reading zones</td></tr>
+                    <tr><td>Auditorium & Sports</td><td>300 seating, playground, indoor sports complex</td></tr>
+                    <tr><td>Hostel & Security</td><td>100 girls capacity, 24/7 CCTV, boundary wall, solar rooftop</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="card-grid">
+            <div class="card">
+                <i class="fas fa-chalkboard"></i>
+                <h3>Academic Structure</h3>
+                <p>Middle School (6-8) | High School (9-10) | Intermediate (11-12) with Science, Arts, Commerce. Skill workshops & career counseling embedded.</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-chart-pie"></i>
+                <h3>Project Cost (Under ₹50 Cr)</h3>
+                <p><strong>Capital Expenditure:</strong> ₹42.5 Cr (Land, building, labs, furniture, solar, security).<br>
+                <strong>Operational (1st year):</strong> ₹7 Cr (Staff salaries, maintenance, utilities).</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-calendar-alt"></i>
+                <h3>Implementation Timeline</h3>
+                <p>Planning & approvals: 3 months | Construction: 18 months | Recruitment: 3 months | Academic Launch: Month 24 (Target early 2027).</p>
+            </div>
+        </div>
+        <div class="budget-highlight">
+            <h3><i class="fas fa-hand-holding-usd"></i> Funding Pattern & Sustainability</h3>
+            <p>Government grants | CSR Funds (Companies Act 2013) | State/Central schemes | NGO contribution | Nominal fees for higher classes & hostel fees | Alumni support | Solar energy to reduce operational costs. Transparent audited reports.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Trustees / Board (As per supplementary deed) -->
+<section id="team" style="background: #f9f5ef;">
+    <div class="container">
+        <div class="section-title">Board of Trustees</div>
+        <div class="team-flex">
+            <div class="team-card"><i class="fas fa-user-tie"></i><h4>Mohammad Naeem</h4><p>Chairman / President</p></div>
+            <div class="team-card"><i class="fas fa-user-circle"></i><h4>Khalida Begum</h4><p>Vice President</p></div>
+            <div class="team-card"><i class="fas fa-user-edit"></i><h4>Tauheed Akhtar</h4><p>Secretary</p></div>
+            <div class="team-card"><i class="fas fa-user-friends"></i><h4>Sajida Fatima</h4><p>Treasurer</p></div>
+        </div>
+        <p style="text-align: center; background: #e7dfd3; width: fit-content; margin: 0 auto; padding: 0.5rem 1.5rem; border-radius: 40px;">
+            <i class="fas fa-map-marker-alt"></i> Registered Office: C-7, Ground Floor, Khasra No. 899, Kharak Rewara, Satbari, New Delhi - 110074
+        </p>
+    </div>
+</section>
+
+<!-- DONATION SECTION (UPI + Bank Details) -->
+<section id="donate">
+    <div class="container donation-section">
+        <div class="section-title" style="color:#0f3b3f;">Support the Mission – Donate Now</div>
+        <div class="card-grid" style="grid-template-columns: 1fr 1fr;">
+            <div>
+                <h3><i class="fab fa-google-pay"></i> UPI / Instant Payment</h3>
+                <div class="upi-donate-box">
+                    <label>Full Name</label>
+                    <input type="text" id="donorName" placeholder="Your name" value="Friend of Nascent">
+                    <label>Email Address (for receipt & 80G certificate)</label>
+                    <input type="email" id="donorEmail" placeholder="your@email.com">
+                    <label>Donation Amount (₹)</label>
+                    <div class="amount-input">
+                        <span class="amt-preset" data-amt="500">₹500</span>
+                        <span class="amt-preset" data-amt="1000">₹1,000</span>
+                        <span class="amt-preset" data-amt="2500">₹2,500</span>
+                        <span class="amt-preset" data-amt="5000">₹5,000</span>
+                    </div>
+                    <input type="number" id="customAmount" placeholder="Custom amount (₹)" value="1000">
+                    <button id="upiPayBtn" class="btn-donate"><i class="fas fa-qrcode"></i> Pay with UPI (Any App)</button>
+                    <small style="display:block; margin-top:0.6rem;">🔹 After click, your UPI app will open. Complete payment → e-receipt with 80G sent.</small>
+                </div>
+            </div>
+            <div>
+                <h3><i class="fas fa-university"></i> Bank Transfer / NEFT / CSR</h3>
+                <div class="bank-details">
+                    <p><strong>Account Holder:</strong> Nascent Foundation</p>
+                    <p><strong>Bank Name:</strong> YES BANK LTD., Dasna Branch</p>
+                    <p><strong>Account Number:</strong> 04718870000099</p>
+                    <p><strong>IFSC Code:</strong> YESB0000471</p>
+                    <p><strong>SWIFT Code:</strong> YESBINBBXXX</p>
+                    <p><strong>UPI ID (alternate):</strong> nascentfoundation@yesbank</p>
+                </div>
+                <div class="badge-80g" style="background:#f0e7dd; font-size:0.85rem;">
+                    <i class="fas fa-file-invoice"></i> 80G exemption URN: AACTN5650MF20179 (valid AY 2022-23 to 2026-27)
+                </div>
+                <p style="margin-top: 1rem;"><i class="fas fa-shield-alt"></i> Your contribution directly funds girls' education, infrastructure, scholarships & operational excellence.</p>
+            </div>
+        </div>
+        <div style="margin-top: 2rem; background: #fff3e6; border-radius: 1.5rem; padding: 1rem 1.5rem;">
+            <p><i class="fas fa-chart-line"></i> <strong>Expected outcomes:</strong> 600+ girls annually enrolled | Improved board results | Higher transition to colleges | Social empowerment & reduction in gender inequality. <strong>Be a changemaker.</strong></p>
+        </div>
+    </div>
+</section>
+
+<!-- Footer with legal info -->
+<footer>
+    <div class="container">
+        <p><strong>Nascent Foundation</strong> | C-7, Ground Floor, Khasra No. 899, Kharak Rewara, Satbari, New Delhi - 110074</p>
+        <p>Registration: 1087/21 Delhi | CSR | 80G | FCRA | PAN: AACTN5650M</p>
+        <p><i class="fas fa-envelope"></i> contact@nascentfoundation.org (demo) | <i class="fas fa-phone-alt"></i> +91-XXXXXXXXXX</p>
+        <p style="margin-top: 1rem;">© 2025 Nascent Foundation – Empowering Girls through Quality Education</p>
+    </div>
+</footer>
+
+<script>
+    // UPI payment + donation handling
+    const presetBtns = document.querySelectorAll('.amt-preset');
+    const customInput = document.getElementById('customAmount');
+    let selectedAmount = 1000;
+
+    function updateAmount(value) {
+        selectedAmount = value;
+        customInput.value = value;
+        presetBtns.forEach(btn => btn.classList.remove('active'));
+    }
+
+    presetBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const amt = parseInt(btn.getAttribute('data-amt'));
+            updateAmount(amt);
+            btn.classList.add('active');
+        });
+    });
+
+    customInput.addEventListener('input', () => {
+        let val = parseInt(customInput.value);
+        if (!isNaN(val) && val > 0) {
+            selectedAmount = val;
+            presetBtns.forEach(btn => btn.classList.remove('active'));
+        } else {
+            selectedAmount = 0;
+        }
+    });
+
+    // default active preset for 1000
+    const defaultPreset = document.querySelector('.amt-preset[data-amt="1000"]');
+    if(defaultPreset) defaultPreset.classList.add('active');
+
+    document.getElementById('upiPayBtn').addEventListener('click', function(e) {
+        e.preventDefault();
+        let donorName = document.getElementById('donorName').value.trim() || "Supporter";
+        let donorEmail = document.getElementById('donorEmail').value.trim();
+        let amount = selectedAmount;
+        if(amount < 10) {
+            alert("Please enter a valid amount (minimum ₹10).");
+            return;
+        }
+        // Official UPI ID as per foundation's Yes Bank account (demo but realistic)
+        let vpa = "nascentfoundation@yesbank";
+        let payeeName = "Nascent Foundation";
+        let note = `Donation for Girls Inter College - ${donorName}`;
+        let upiUrl = `upi://pay?pa=${encodeURIComponent(vpa)}&pn=${encodeURIComponent(payeeName)}&am=${amount}&cu=INR&tn=${encodeURIComponent(note)}`;
+        window.location.href = upiUrl;
+        setTimeout(() => {
+            alert(`Thank you ${donorName}!\nAfter successful payment, we will email the donation receipt & 80G certificate to ${donorEmail || "your email"}.\nYour gift empowers 600+ girls.`);
+        }, 400);
+    });
+
+    // smooth scroll
+    document.querySelectorAll('.nav-links a, .btn-primary').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const targetId = this.getAttribute('href');
+            if(targetId && targetId.startsWith('#')) {
+                e.preventDefault();
+                const targetElem = document.querySelector(targetId);
+                if(targetElem) targetElem.scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+    });
+</script>
+</body>
+</html>
